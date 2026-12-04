@@ -11,7 +11,12 @@ from pydantic import BaseModel, Field
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR.parent / ".env")
 
-app = FastAPI(title="Jarvis AI", version="0.1.0")
+# Telemetry is not needed for this small app and was crashing in Vercel's runtime.
+app = FastAPI(
+    title="Jarvis AI",
+    version="0.1.0",
+    telemetry={"tracing": False, "metrics": False, "logs": False},
+)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 
@@ -40,7 +45,7 @@ async def chat(payload: ChatRequest):
     if not api_key:
         raise HTTPException(
             status_code=503,
-            detail="Jarvis is set up, but no model API key is configured yet. Add OPENAI_API_KEY to your private .env file.",
+            detail="Jarvis is set up, but no model API key is configured yet. Add OPENAI_API_KEY to your private deployment environment variables.",
         )
 
     safe_history = []
