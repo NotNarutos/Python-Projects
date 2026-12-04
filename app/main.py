@@ -2,31 +2,15 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
-from pydantic import BaseModel, Field
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import FileResponse, JSONResponse
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR.parent / ".env")
-
-app = FastAPI(
-    title="Jarvis AI",
-    version="0.2.0",
-    telemetry={"tracing": False, "metrics": False, "logs": False},
-)
-app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-
-
-class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=8000)
-    history: list[dict[str, str]] = Field(default_factory=list, max_length=20)
-
-
-class ChatResponse(BaseModel):
-    reply: str
-    mode: str = "demo"
 
 
 def demo_reply(message: str) -> str:
@@ -86,34 +70,45 @@ def demo_reply(message: str) -> str:
     )
 
 
-@app.get("/")
-async def home():
+async def home(request: Request):
     return FileResponse(BASE_DIR / "static" / "index.html")
 
 
-@app.get("/api/health")
-async def health():
+async def health(request: Request):
     configured = bool(os.getenv("OPENAI_API_KEY"))
-    return {
+    return JSONResponse({
         "status": "ok",
         "assistant": "Jarvis",
         "configured": configured,
         "mode": "ai" if configured else "demo",
-    }
+    })
 
 
-@app.post("/api/chat", response_model=ChatResponse)
-async def chat(payload: ChatRequest):
+async def chat(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"detail": "Please send a valid JSON message."}, status_code=400)
+
+    message = payload.get("message", "") if isinstance(payload, dict) else ""
+    if not isinstance(message, str) or not message.strip():
+        return JSONResponse({"detail": "Message cannot be empty."}, status_code=400)
+    if len(message) > 8000:
+        return JSONResponse({"detail": "Message is too long."}, status_code=400)
+
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        return ChatResponse(reply=demo_reply(payload.message), mode="demo")
+        return JSONResponse({"reply": demo_reply(message), "mode": "demo"})
 
+    history = payload.get("history", [])
     safe_history = []
-    for item in payload.history[-20:]:
-        role = item.get("role")
-        content = item.get("content", "")
-        if role in {"user", "assistant"} and isinstance(content, str):
-            safe_history.append({"role": role, "content": content[:8000]})
+    if isinstance(history, list):
+        for item in history[-20:]:
+            if isinstance(item, dict):
+                role = item.get("role")
+                content = item.get("content", "")
+                if role in {"user", "assistant"} and isinstance(content, str):
+                    safe_history.append({"role": role, "content": content[:8000]})
 
     try:
         client = OpenAI(api_key=api_key)
@@ -122,10 +117,24 @@ async def chat(payload: ChatRequest):
             messages=[
                 {"role": "system", "content": "You are Jarvis, a helpful, clear, safety-conscious personal AI assistant. Be honest about your capabilities. Never claim to have performed actions you did not perform."},
                 *safe_history,
-                {"role": "user", "content": payload.message},
+                {"role": "user", "content": message},
             ],
         )
         reply = result.choices[0].message.content or "I couldn't produce a reply. Please try again."
-        return ChatResponse(reply=reply, mode="ai")
-    except Exception as exc:
-        raise Exception("The AI service could not complete the request. Check your configuration and try again.") from exc
+        return JSONResponse({"reply": reply, "mode": "ai"})
+    except Exception:
+        return JSONResponse(
+            {"detail": "The AI service could not complete the request. Check the server configuration and try again."},
+            status_code=502,
+        )
+
+
+app = Starlette(
+    debug=False,
+    routes=[
+        Route("/", home, methods=["GET"]),
+        Route("/api/health", health, methods=["GET"]),
+        Route("/api/chat", chat, methods=["POST"]),
+        Mount("/static", app=StaticFiles(directory=BASE_DIR / "static"), name="static"),
+    ],
+)
