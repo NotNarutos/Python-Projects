@@ -3,7 +3,16 @@ const input = document.getElementById('message');
 const send = document.getElementById('send');
 const messagesEl = document.getElementById('messages');
 const welcome = document.getElementById('welcome');
-const history = [];\n\n// Confirm the backend is reachable and label the current operating mode.\nfetch('/api/health').then(r => r.json()).then(data => {\n  const status = document.querySelector('.top-status');\n  if (status) status.innerHTML = '<span class="status-dot"></span> ' + (data.mode === 'ai' ? 'AI CONNECTED' : 'FREE DEMO MODE');\n}).catch(() => {\n  const status = document.querySelector('.top-status');\n  if (status) status.textContent = 'CONNECTING…';\n});
+const history = [];
+
+// Confirm the backend is reachable and label the current operating mode.
+fetch('/api/health').then(r => r.json()).then(data => {
+  const status = document.querySelector('.top-status');
+  if (status) status.innerHTML = '<span class="status-dot"></span> ' + (data.mode === 'ai' ? 'AI CONNECTED' : 'FREE DEMO MODE');
+}).catch(() => {
+  const status = document.querySelector('.top-status');
+  if (status) status.textContent = 'CONNECTING…';
+});
 
 function addMessage(role, content, isError = false) {
   welcome.classList.add('hidden');
