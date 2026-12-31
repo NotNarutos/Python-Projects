@@ -1,7 +1,7 @@
 # Contact Book
 
-Stores contacts with a name, phone number, and email address. You can add, view, search, and delete contacts. Records are saved in a local CSV file.
+This program lets you save a person's name, phone number and email address. You can add contacts, see the saved list, search by name or delete a contact. The contacts are kept in a CSV file.
 
-**Concepts:** dictionaries, lists, CSV files, functions, and loops.
+**What I practised:** dictionaries, lists, functions and CSV files.
 
 **Run:** `python3 main.py`

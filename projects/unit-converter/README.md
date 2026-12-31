@@ -1,7 +1,7 @@
 # Unit Converter
 
-Converts between kilometres and miles, kilograms and pounds, and Celsius and Fahrenheit.
+Choose a conversion and enter a value. It can convert kilometres and miles, kilograms and pounds, and Celsius and Fahrenheit.
 
-**Concepts:** arithmetic, conditions, loops, and input validation.
+**What I practised:** arithmetic, conditions, loops and checking input.
 
 **Run:** `python3 main.py`

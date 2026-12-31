@@ -1,9 +1,9 @@
 # Password Generator
 
-Creates a random password using letters, numbers, and punctuation.
+Enter how long you want the password to be and the program makes one using letters, numbers and symbols.
 
-**Concepts:** importing modules, strings, loops, and random selection.
+**What I practised:** importing modules, strings, loops and random selection.
 
 **Run:** `python3 main.py`
 
-**Note:** This is a beginner learning example, not a security tool. Do not use its output for important accounts.
+**Note:** This is just a coding exercise. It uses Python's `random` module, so don't use the passwords it makes for important accounts.

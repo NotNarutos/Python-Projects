@@ -1,7 +1,7 @@
 # Calculator
 
-A terminal calculator for addition, subtraction, multiplication, division, floor division, remainder, and powers.
+This is a calculator that runs in the terminal. It can add, subtract, multiply and divide numbers. It also has floor division, remainder and powers.
 
-**Concepts:** functions, `if/elif`, loops, input validation, arithmetic.
+**What I practised:** functions, if/elif, loops and checking number input.
 
 **Run:** `python3 main.py`

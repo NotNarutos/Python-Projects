@@ -1,7 +1,7 @@
 # To-Do List
 
-A small task manager that can add, display, and remove tasks. It saves the list in `tasks.txt` so tasks are available the next time the program runs.
+A small task list that lets you view, add and remove tasks. It saves the tasks in `tasks.txt`, so they are still there when you open the program again.
 
-**Concepts:** lists, functions, loops, and reading/writing text files.
+**What I practised:** lists, functions, loops and reading/writing text files.
 
 **Run:** `python3 main.py`

@@ -1,7 +1,7 @@
 # Rock Paper Scissors
 
-Play the classic game against the computer. The program keeps a score until you choose to quit.
+Play rock, paper and scissors against the computer. The computer makes a random choice, and the program keeps track of both scores until you quit.
 
-**Concepts:** lists, random selection, functions, loops, and conditions.
+**What I practised:** lists, random choice, functions, loops and conditions.
 
 **Run:** `python3 main.py`

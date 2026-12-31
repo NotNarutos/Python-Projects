@@ -1,51 +1,43 @@
-# Python Beginner Projects
+# My Python Projects
 
-A collection of small Python programs built to practise the fundamentals: variables, input/output, conditions, loops, functions, lists, dictionaries, and CSV/text files.
+Hi! This is where I'm keeping the Python programs I've made while learning to code.
 
-All projects are **command-line programs** and use only Python's standard library. No API keys, databases, GUI frameworks, or paid services are required.
+Most of these are small terminal projects. I used them to practise things like loops, functions, lists, dictionaries and working with files. They are not meant to be big or complicated apps.
 
 ## Projects
 
-| # | Project | What it does | Main concepts |
-|---|---|---|---|
-| 1 | [Calculator](projects/calculator/) | Performs basic arithmetic operations | Functions, conditions, loops |
-| 2 | [Quiz Game](projects/quiz-game/) | Asks multiple-choice questions and tracks the score | Lists, loops, conditions |
-| 3 | [Password Generator](projects/password-generator/) | Creates a random password of a chosen length | Strings, random, loops |
-| 4 | [Number Guessing Game](projects/guessing-game/) | Lets the player guess a hidden number | Random numbers, loops, conditions |
-| 5 | [To-Do List](projects/to-do-list/) | Adds, views, and removes tasks; saves them in a text file | Lists, functions, files |
-| 6 | [Contact Book](projects/contact-book/) | Saves, searches, lists, and deletes contacts in a CSV file | Dictionaries, CSV, functions |
-| 7 | [Student Grade Manager](projects/student-grade-manager/) | Stores student marks and calculates averages | CSV, loops, arithmetic |
-| 8 | [Unit Converter](projects/unit-converter/) | Converts common length, weight, and temperature units | Arithmetic, conditions, loops |
-| 9 | [Rock Paper Scissors](projects/rock-paper-scissors/) | Plays the classic game and keeps score | Random, loops, conditions |
+| No. | Project | What it does |
+| --- | --- | --- |
+| 1 | [Calculator](projects/calculator/) | Does basic calculations like addition, division and powers. |
+| 2 | [Quiz Game](projects/quiz-game/) | Asks a few Python questions and shows your score at the end. |
+| 3 | [Password Generator](projects/password-generator/) | Makes a random password using letters, numbers and symbols. |
+| 4 | [Number Guessing Game](projects/guessing-game/) | You get seven chances to guess the number. |
+| 5 | [To-Do List](projects/to-do-list/) | Lets you add and remove tasks and saves them in a text file. |
+| 6 | [Contact Book](projects/contact-book/) | Saves contacts in a CSV file and lets you search or delete them. |
+| 7 | [Student Grade Manager](projects/student-grade-manager/) | Stores marks, finds students and works out the class average. |
+| 8 | [Unit Converter](projects/unit-converter/) | Converts distance, weight and temperature units. |
+| 9 | [Rock Paper Scissors](projects/rock-paper-scissors/) | A simple game against the computer that keeps score. |
 
-The separate [Shop Management System](https://github.com/NotNarutos/shopping-program) is the tenth project in this portfolio.
+I also have a separate [Shop Management System](https://github.com/NotNarutos/shopping-program), which is the tenth project in my portfolio.
 
-## Requirements
+## What you need
 
 - Python 3.9 or newer
-- A terminal or command prompt
+- A terminal
 
-No third-party packages are needed.
+There are no extra packages to install. The programs use Python's built-in modules.
 
-## Run a project
+## How to run one
 
-1. Open a terminal in this repository.
-2. Move into the project folder. For example:
+For example, to run the calculator:
 
-   ```bash
-   cd projects/calculator
-   ```
+```bash
+cd projects/calculator
+python3 main.py
+```
 
-3. Run the program:
+You can use the same steps with another project folder.
 
-   ```bash
-   python3 main.py
-   ```
+## A note
 
-On Windows, `py main.py` or `python main.py` may be used instead.
-
-Each project folder has its own README with a short description and run command. Data files are created locally when needed.
-
-## Learning note
-
-These projects are intentionally kept beginner-friendly. They are practice programs, not production software. In particular, the password generator is a learning example and should not be relied on for important accounts.
+These are learning projects, so the code is kept fairly simple. I'm still learning and will improve them as I get better at Python. The password generator is only for practice, so please don't use its passwords for important accounts.
